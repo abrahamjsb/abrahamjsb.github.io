@@ -1,0 +1,186 @@
+---
+import { featuredVideoId } from '../data/featuredVideo';
+interface Props { lang: 'en' | 'es' }
+const { lang } = Astro.props;
+const copy = {
+  en: {
+    eyebrow: 'Videos / A human perspective', heading: 'Forward, together.',
+    lead: 'The world is moving fast. You don’t have to figure it out alone.',
+    introduction: 'An introduction', duration: '30 seconds · English',
+    title: 'Abraham Sanchez — Forward, together',
+    listen: 'Listen to the introduction', mute: 'Mute audio', watch: 'Watch on YouTube',
+    principle: 'AI helps. People decide.', aboutHeading: 'A place to learn, adapt, and grow.',
+    about: 'I’m Abraham Sanchez, a software engineer with over twelve years of experience, building with frontier AI. Here, we explore what comes next with curiosity, independent thinking, and people at the center.',
+    closing: 'Whatever your career, there’s a place for you here.',
+    blog: 'Explore the blog', home: 'More about Abraham',
+  },
+  es: {
+    eyebrow: 'Videos / Una mirada humana', heading: 'Avancemos juntos.',
+    lead: 'El mundo cambia rápido. No tienes que descifrarlo todo por tu cuenta.',
+    introduction: 'Una introducción', duration: '30 segundos · Inglés',
+    title: 'Abraham Sanchez — Avancemos juntos',
+    listen: 'Escuchar la introducción', mute: 'Silenciar audio', watch: 'Ver en YouTube',
+    principle: 'La IA ayuda. Las personas deciden.', aboutHeading: 'Un espacio para aprender, adaptarnos y crecer.',
+    about: 'Soy Abraham Sanchez, desarrollador de software con más de doce años de experiencia, construyendo con IA de frontera. Aquí exploramos lo que viene con curiosidad, pensamiento propio y las personas en el centro.',
+    closing: 'Sea cual sea tu profesión, aquí hay un lugar para ti.',
+    blog: 'Explorar el blog', home: 'Más sobre Abraham',
+  },
+}[lang];
+const watchUrl = `https://www.youtube.com/watch?v=${featuredVideoId}`;
+---
+
+<article class="video-introduction">
+  <header class="introduction-heading">
+    <p class="eyebrow"><span aria-hidden="true"></span>{copy.eyebrow}</p>
+    <h1>{copy.heading}</h1>
+    <p class="lead">{copy.lead}</p>
+  </header>
+  <figure class="featured-film" data-featured-film data-video-id={featuredVideoId}>
+    <figcaption class="film-caption">
+      <span><span class="film-number">01</span>{copy.introduction}</span><span>{copy.duration}</span>
+    </figcaption>
+    <div class="film-frame">
+      <img class="film-poster" src="/images/intro-poster.jpg" width="1600" height="900" alt="" fetchpriority="high" />
+      <iframe id="introduction-player" class="film-player" title={copy.title} tabindex="-1"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="film-actions">
+      <button class="listen-button" type="button" data-listen-button data-listen-label={copy.listen}
+        data-mute-label={copy.mute} aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke-linejoin="round" />
+          <path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" stroke-linecap="round" />
+        </svg><span data-listen-label>{copy.listen}</span>
+      </button>
+      <a class="youtube-link" href={watchUrl} target="_blank" rel="noopener noreferrer">{copy.watch}<span aria-hidden="true">↗</span></a>
+    </div>
+    <noscript><p><a href={watchUrl}>{copy.watch} ↗</a></p></noscript>
+  </figure>
+  <section class="human-perspective" aria-labelledby="human-perspective-heading">
+    <div><p class="principle">{copy.principle}</p><h2 id="human-perspective-heading">{copy.aboutHeading}</h2></div>
+    <div class="perspective-copy">
+      <p>{copy.about}</p><p class="closing">{copy.closing}</p>
+      <div class="next-links">
+        <a href={`/${lang}/blog/`}>{copy.blog}<span aria-hidden="true">→</span></a>
+        <a href={`/${lang}/`}>{copy.home}<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<script>
+  type Player = {
+    mute(): void; unMute(): void; playVideo(): void; seekTo(seconds: number, allowSeekAhead: boolean): void;
+    getOptions?(): string[]; unloadModule?(module: string): void;
+    setOption?(module: string, option: string, value: unknown): void;
+  };
+  type API = { Player: new (element: HTMLIFrameElement, options: {
+    events: { onReady(event: { target: Player }): void; onStateChange(event: { data: number; target: Player }): void; onApiChange(event: { target: Player }): void; onError(): void }
+  }) => Player };
+  const youtubeWindow = window as Window & { YT?: API; onYouTubeIframeAPIReady?: () => void };
+  const film = document.querySelector<HTMLElement>('[data-featured-film]');
+  const frame = film?.querySelector<HTMLIFrameElement>('iframe');
+  const button = film?.querySelector<HTMLButtonElement>('[data-listen-button]');
+  const label = button?.querySelector<HTMLElement>('[data-listen-label]');
+  if (film && frame && button && label) {
+    let player: Player | undefined;
+    let audible = false;
+    const disableExtraCaptions = (target: Player) => {
+      // The film already has its own readable captions; avoid a second layer.
+      target.setOption?.('captions', 'track', {});
+      if (target.getOptions?.().includes('captions')) target.unloadModule?.('captions');
+    };
+    const resetSound = () => {
+      audible = false; player?.mute();
+      label.textContent = button.dataset.listenLabel!;
+      button.setAttribute('aria-pressed', 'false');
+    };
+    button.addEventListener('click', () => {
+      if (!player) return;
+      if (audible) { resetSound(); return; }
+      player.seekTo(0, true); player.unMute(); player.playVideo(); audible = true;
+      label.textContent = button.dataset.muteLabel!; button.setAttribute('aria-pressed', 'true');
+    });
+    const initializePlayer = () => {
+      if (!youtubeWindow.YT || !frame) return;
+      player = new youtubeWindow.YT.Player(frame, { events: {
+        onReady(event) {
+          disableExtraCaptions(event.target);
+          event.target.mute(); event.target.playVideo(); film.classList.add('player-ready'); button.disabled = false;
+        },
+        onApiChange(event) { disableExtraCaptions(event.target); },
+        onStateChange(event) {
+          if (event.data === 1) disableExtraCaptions(event.target);
+          // After the introduction is heard once, visual looping remains silent.
+          if (event.data === 0) resetSound();
+        },
+        onError() {
+          resetSound(); film.classList.remove('player-ready'); button.hidden = true;
+        },
+      } });
+    };
+    if (frame) {
+      const params = new URLSearchParams({ autoplay: '1', mute: '1', controls: '0', playsinline: '1', cc_load_policy: '0',
+        enablejsapi: '1', rel: '0', loop: '1', playlist: film.dataset.videoId!, origin: window.location.origin });
+      frame.src = `https://www.youtube-nocookie.com/embed/${film.dataset.videoId}?${params}`;
+    }
+    if (youtubeWindow.YT?.Player) initializePlayer();
+    else {
+      const previousReady = youtubeWindow.onYouTubeIframeAPIReady;
+      youtubeWindow.onYouTubeIframeAPIReady = () => { previousReady?.(); initializePlayer(); };
+      if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        const apiScript = document.createElement('script'); apiScript.src = 'https://www.youtube.com/iframe_api';
+        apiScript.async = true; document.head.append(apiScript);
+      }
+    }
+  }
+</script>
+
+<style>
+  .video-introduction { padding-top: .75rem; --accent-ink: #4f46e5; }
+  :global(.dark) .video-introduction { --accent-ink: #a5b4fc; }
+  .introduction-heading { margin-bottom: 2.6rem; }
+  .eyebrow { display: flex; align-items: center; gap: .65rem; color: var(--muted-color); font-size: .72rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+  .eyebrow span { width: 1.4rem; height: 2px; background: var(--color-primary); }
+  h1 { margin: 1.25rem 0 1rem; font-size: clamp(2.5rem, 6.6vw, 4rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.08; }
+  .lead { max-width: 36rem; color: var(--muted-color); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.7; }
+  .film-caption { display: flex; justify-content: space-between; gap: 1rem; align-items: center; margin-bottom: .85rem; color: var(--muted-color); font-size: .74rem; }
+  .film-caption > span:first-child { display: flex; align-items: center; gap: .8rem; }
+  .film-number { font-variant-numeric: tabular-nums; color: var(--accent-ink); font-weight: 600; }
+  .film-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0f172a; border-radius: .6rem; box-shadow: 0 14px 42px -28px #4f46e56b; }
+  .film-player, .film-poster { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .film-poster { object-fit: cover; }
+  .film-player { visibility: hidden; pointer-events: none; }
+  .player-ready .film-player { visibility: visible; }
+  .player-ready .film-poster { visibility: hidden; }
+  .film-actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 0; }
+  .listen-button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px; padding: .55rem .9rem; border: 1px solid color-mix(in srgb, var(--color-primary) 36%, transparent); border-radius: .4rem; color: var(--text-color); background: color-mix(in srgb, var(--color-primary) 6%, transparent); font-size: .82rem; font-weight: 550; cursor: pointer; transition: background .2s, border-color .2s; }
+  .listen-button:hover { background: color-mix(in srgb, var(--color-primary) 13%, transparent); border-color: var(--color-primary); }
+  .listen-button svg { color: var(--accent-ink); }
+  .listen-button:disabled { opacity: .55; cursor: wait; }
+  .listen-button[hidden] { display: none; }
+  .listen-button:focus-visible, a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 5px; }
+  .youtube-link { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; color: var(--muted-color); font-size: .8rem; white-space: nowrap; }
+  .youtube-link:hover, .next-links a:hover { color: var(--color-primary); }
+  .human-perspective { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3.5rem; margin-top: 2.5rem; padding-top: 2.3rem; border-top: 1px solid color-mix(in srgb, var(--muted-color) 20%, transparent); }
+  .principle { margin-bottom: .85rem; color: var(--accent-ink); font-size: .72rem; font-weight: 600; letter-spacing: .055em; }
+  h2 { max-width: 17rem; font-size: 1.55rem; letter-spacing: -.035em; line-height: 1.35; font-weight: 550; }
+  .perspective-copy { color: var(--muted-color); font-size: .92rem; line-height: 1.85; }
+  .perspective-copy .closing { margin-top: .85rem; color: var(--text-color); }
+  .next-links { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin-top: 1.5rem; color: var(--text-color); font-size: .8rem; }
+  .next-links a { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
+  .next-links span { color: var(--accent-ink); }
+  @media (max-width: 600px) {
+    .video-introduction { padding-top: 0; }
+    .introduction-heading { margin-bottom: 2rem; }
+    .eyebrow { font-size: .63rem; letter-spacing: .1em; }
+    .human-perspective { grid-template-columns: 1fr; gap: 1.4rem; margin-top: 1.8rem; }
+    h2 { max-width: 24rem; }
+    .film-actions { gap: .5rem; }
+    .listen-button { padding: .5rem .65rem; font-size: .73rem; gap: .4rem; }
+    .youtube-link { font-size: .72rem; gap: .3rem; }
+    .film-caption { font-size: .67rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .listen-button { transition: none; } }
+</style>

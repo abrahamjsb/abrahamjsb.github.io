@@ -36,6 +36,8 @@ const t = {
 };
 
 const nav = t[lang];
+const otherLanguage = lang === 'en' ? 'es' : 'en';
+const languageUrl = Astro.url.pathname.replace(/^\/(en|es)(?=\/|$)/, `/${otherLanguage}`);
 ---
 
 <!doctype html>
@@ -104,7 +106,7 @@ const nav = t[lang];
   </head>
   <body class="min-h-screen flex flex-col antialiased">
     <header
-      class="py-6 px-4 md:px-8 border-b border-gray-200 dark:border-gray-800 flex justify-between items-center"
+      class="py-6 px-4 md:px-8 border-b border-gray-200 dark:border-gray-800 flex flex-wrap gap-y-4 justify-between items-center"
     >
       <div>
         <a
@@ -113,7 +115,7 @@ const nav = t[lang];
           >Abraham Sanchez</a
         >
       </div>
-      <nav class="flex items-center gap-6">
+      <nav class="flex items-center gap-4 md:gap-6">
         <a
           href={`/${lang}/blog/`}
           class="text-muted-color hover:text-[var(--color-primary)] transition-colors"
@@ -126,7 +128,7 @@ const nav = t[lang];
         >
 
         <div
-          class="flex items-center gap-4 ml-4 pl-4 border-l border-gray-300 dark:border-gray-700"
+          class="flex items-center gap-3 md:gap-4 md:ml-4 pl-3 md:pl-4 border-l border-gray-300 dark:border-gray-700"
         >
           <button
             id="theme-toggle"
@@ -163,7 +165,7 @@ const nav = t[lang];
             </svg>
           </button>
           <a
-            href={nav.langUrl}
+            href={languageUrl}
             class="text-sm font-medium px-2 py-1 rounded bg-gray-100 dark:bg-gray-800 text-muted-color hover:text-text-color transition-colors"
           >
             {nav.toggleLang}
