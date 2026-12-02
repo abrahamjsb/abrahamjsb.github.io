@@ -5,12 +5,14 @@ interface Props {
   title: string;
   description?: string;
   lang?: "en" | "es";
+  alternateLanguageUrl?: string;
 }
 
 const {
   title,
   description = "Abraham Sanchez - Professional Site",
   lang = "en",
+  alternateLanguageUrl,
 } = Astro.props;
 
 // Helper variables for layout translations
@@ -37,7 +39,7 @@ const t = {
 
 const nav = t[lang];
 const otherLanguage = lang === 'en' ? 'es' : 'en';
-const languageUrl = Astro.url.pathname.replace(/^\/(en|es)(?=\/|$)/, `/${otherLanguage}`);
+const languageUrl = alternateLanguageUrl ?? Astro.url.pathname.replace(/^\/(en|es)(?=\/|$)/, `/${otherLanguage}`);
 ---
 
 <!doctype html>

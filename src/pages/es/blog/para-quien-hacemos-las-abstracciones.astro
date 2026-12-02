@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="¿Para quién hacemos ahora las abstracciones en software? | Abraham Sanchez" description="Una conversación con mi agente sobre las abstracciones que vienen" lang="es" alternateLanguageUrl="/en/blog/">
+  <article class="max-w-3xl mx-auto">
+    <a href="/es/blog/" class="text-sm font-medium text-[var(--color-primary)] hover:underline">&larr; Volver al blog</a>
+    <header class="mt-8 mb-10 space-y-4">
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">¿Para quién hacemos ahora las abstracciones en software?</h1>
+      <p class="text-xl text-[var(--muted-color)]">Una conversación con mi agente sobre las abstracciones que vienen</p>
+      <p class="text-sm text-[var(--muted-color)]">Abraham Sánchez · <time datetime="2026-12-01">1 de diciembre de 2026</time></p>
+    </header>
+    <div class="space-y-5 text-base sm:text-lg leading-relaxed">
+      <p class="italic text-[var(--muted-color)]">Antes de empezar: este artículo va dirigido principalmente a una audiencia técnica.</p>
+      <p>Todo empezó con un artículo de Nolan Lawson sobre el costo de usar distintos frameworks de JavaScript con un agente de IA. Le pasé el enlace a mi agente y le pedí un resumen. Quería entender el experimento. Terminé discutiendo para quién vamos a construir el software del futuro.</p>
+      <p>La primera pregunta parecía bastante práctica: si ahora un agente escribe buena parte del código (para no decir que no es el 100%), ¿qué framework le permite hacerlo con menos esfuerzo? Pero algo me hacía ruido. Un resultado mejor también podría depender de cuánto conoce el modelo esa tecnología. ¿Cómo se comportaría haciendo la misma aplicación en Meteor.js y en Next.js? ¿Estaríamos comparando las herramientas o la familiaridad del agente con ellas?</p>
+      <p>El artículo mide más que tokens y reconoce los límites del experimento. No quiero convertirlo en una conclusión que no plantea. Lo interesante para mí fue la conversación que abrió. Cada respuesta del agente me llevaba a cuestionar una capa más abajo.</p>
+      <p>Empezamos hablando de frameworks. Después de JavaScript. Y terminamos preguntándonos si el software tiene que seguir siendo construido de una forma que los humanos podamos entender directamente.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">Por qué seguimos construyendo sobre lo mismo</h2>
+      <p>Mi siguiente inquietud fue qué pasa con la innovación cuando podemos pedirle a un agente que construya cualquier cosa sobre las herramientas que ya tenemos.</p>
+      <p>Antes, una dificultad repetida podría empujarnos a crear una librería o un framework. Ahora quizá sea más fácil pedir otra implementación y seguir adelante. Me preocupa que esa comodidad nos acostumbre a producir más sin revisar la base sobre la que estamos produciendo.</p>
+      <p>Claro que los agentes también podrían ayudarnos a mejorar esa base. Ahí fue donde la conversación empezó a ponerse interesante para mí. Si un agente puede identificar un patrón, resolverlo y convertirlo en una capacidad reutilizable, la optimización puede acumularse. La próxima aplicación ya no tiene que partir del mismo lugar.</p>
+      <p>Pero entonces, ¿dónde debería vivir esa capacidad? ¿En otro framework? ¿En una librería? ¿En el lenguaje? ¿O en alguna representación que hoy ni siquiera usamos para desarrollar aplicaciones?</p>
+      <p>Me cuesta creer que la respuesta tenga que ser siempre una capa nueva encima de JavaScript.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">El costo de la primera vez</h2>
+      <p>En un momento, mi agente puso una objeción: una aplicación podría costar tres dólares en JavaScript y quince en una alternativa de menor nivel. Eran cifras imaginarias, una forma de hablar del trabajo adicional de construir, compilar y corregir.</p>
+      <p>Mi respuesta fue: ya va, ¿qué estamos pagando con esos quince dólares?</p>
+      <p>Si ahí se construye una abstracción que faltaba, y después esa abstracción pasa a formar parte del lenguaje o de una herramienta reutilizable, ¿la siguiente aplicación va a costar quince otra vez? No necesariamente. Ya resolvimos una parte del problema.</p>
+      <p>Esa diferencia me parece fundamental. El costo de descubrir una solución no debería confundirse con el costo de usarla para siempre. También habrá que mantenerla, claro. Pero podemos estar descartando una dirección prometedora si la juzgamos únicamente por lo que cuesta dar el primer paso.</p>
+      <p>Imagino un proceso donde los agentes construyen algo, encuentran una dificultad repetida y mejoran el lugar desde el que construirán la próxima vez. No solo aplicaciones que avanzan más rápido, sino una infraestructura que aprende a necesitar menos trabajo.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">JavaScript como el siguiente framework</h2>
+      <p>Fue ahí cuando pensé que quizá estábamos mirando demasiado arriba.</p>
+      <p>Si queremos que un agente trabaje mejor, enseguida pensamos en instrucciones para React, mejores ejemplos o documentación más fácil de consultar. Todo eso puede servir. Pero sigue dando por hecho que las herramientas actuales son el lugar donde debe ocurrir la producción.</p>
+      <p>¿Y si JavaScript fuera ahora el equivalente al framework que necesitamos mejorar? ¿Qué parte de lo que ponemos encima podría resolverse más abajo? ¿Cuánto del camino entre lo que queremos construir y lo que finalmente ejecuta una máquina sigue ahí porque nosotros necesitábamos recorrerlo paso a paso?</p>
+      <p>Pensé en WebAssembly, en compiladores y en el puente hacia la ejecución. No porque tenga una alternativa ganadora en mente. Lo que me interesa es abrir la posibilidad de que mejorar o reemplazar algunas capas resulte más accesible de lo que hoy imaginamos, especialmente si los agentes participan en construir las herramientas que luego van a utilizar.</p>
+      <p>Las capas que diseñamos para trabajar mejor tuvieron sentido. La pregunta es si todas deben conservar el mismo lugar cuando cambia quién realiza ese trabajo.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">Abstracciones agénticas</h2>
+      <p>Mi agente seguía trayendo una preocupación razonable: necesitamos entender lo que se produce, verificarlo y mantener el control. Yo también había empezado por ahí. Todavía queremos ver código, hacer benchmarks y revisar decisiones.</p>
+      <p>Pero mientras lo discutíamos fui separando dos necesidades. Una cosa es que podamos inspeccionar un sistema. Otra es obligar a que su forma de producción esté diseñada para nuestra comprensión.</p>
+      <p>Eso me llevó a la idea central: las nuevas abstracciones podrían existir solo para optimizar el trabajo de los agentes y la ejecución computacional. La simplificación para humanos dejaría de ser su objetivo principal. Nuestro entendimiento quedaría en un segundo plano dentro de la producción, aunque conserváramos una forma de acceder a él cuando hiciera falta algo asi como los sourcemaps en compiladores.</p>
+      <p>No estoy imaginando una computadora sin abstracciones. Estoy imaginando abstracciones con otro destinatario.</p>
+      <p>Tal vez dos agentes no necesiten intercambiar instrucciones en una forma que yo pueda leer. Tal vez una representación difícil de explicar en una pantalla les permita resolver y transformar un programa con menos esfuerzo. En ese futuro, lo que para mí parece complejo podría ser justamente la forma más conveniente de trabajar para ellos.</p>
+      <p>Me parece que ahí hay un cambio mucho más profundo que aprender a programar con IA. Estamos acostumbrados a que las herramientas se adapten a nosotros. Esta posibilidad nos pide aceptar que algunas podrían funcionar mejor cuando dejamos de ser su usuario principal.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">El traductor estaría para cuando lo necesitemos</h2>
+      <p>En la conversación propuse que hubiera un mecanismo capaz de traducir lo construido a código comprensible para humanos. Después tuve que precisar algo: para verificar, no para volver a producir desde ahí.</p>
+      <p>Si una decisión se pone en duda o hay un comportamiento que exige revisión humana, necesitamos poder entrar y entenderlo. Pero esa necesidad no tiene por qué fijar la forma de cada operación que ocurrió antes.</p>
+      <p>Imagino esa revisión como un caso excepcional dentro de un proceso que normalmente funciona entre agentes y herramientas. El traductor sería una puerta de acceso para nosotros. No tendría sentido que mostrara una historia convincente pero desconectada de lo que realmente ejecuta el sistema; tendría que permitirnos examinarlo de verdad.</p>
+      <p>No sé cuánto control estaremos dispuestos a delegar. Probablemente esa sea una de las decisiones más difíciles. Pero me interesa distinguir el control sobre lo que queremos que ocurra de la necesidad de reconocer cada pieza con la que se construye.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">Un futuro menos uniforme</h2>
+      <p>Desde ahí apareció otra posibilidad: si producir herramientas propias deja de ser tan costoso, quizá no todas las empresas tengan que trabajar sobre las mismas abstracciones.</p>
+      <p>Podríamos tener lenguajes internos, compiladores o representaciones adaptadas a distintos problemas. Una organización podría optimizar para su operación sin esperar a que una comunidad entera necesite lo mismo. Otra podría explorar un camino diferente. Los agentes podrían ayudarnos a manejar una diversidad que hoy sería difícil de sostener con equipos humanos.</p>
+      <p>Me atrae la idea de que esa diversidad abra más espacio para experimentar. Que no tengamos que converger tan pronto en una sola manera de construir porque es la que todos sabemos usar.</p>
+      <p>Y sospecho que también podría traer beneficios de seguridad. Si las implementaciones y sus abstracciones fueran realmente diferentes, quizá una misma técnica de ataque no se trasladaría con tanta facilidad entre organizaciones. Entender y explotar un sistema podría requerir un esfuerzo más específico.</p>
+      <p>Lo planteo como una posibilidad, no como una garantía. Una tecnología propia también puede traer errores propios, y ser difícil de entender no basta para ser segura. Aun así, me interesa explorar un mundo donde la diversidad tecnológica pueda reducir algunas ventajas que hoy obtiene un atacante al encontrar los mismos patrones en muchos lugares.</p>
+      <p>No sería necesario renunciar a comunicarnos entre sistemas. Podríamos compartir interfaces y acuerdos sin exigir que todo lo que ocurre detrás tenga la misma forma.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">Hacia dónde quiero mirar</h2>
+      <p>No empecé esta conversación buscando demostrar el final de JavaScript ni diseñar un nuevo lenguaje. Empecé preguntando por un experimento y terminé cuestionando algo que normalmente doy por hecho: que el software debe conservar una estructura pensada para que nosotros lo produzcamos.</p>
+      <p>Quizá muchas de esas estructuras sobrevivan porque siguen siendo útiles. Quizá otras terminen siendo una etapa de transición. Lo que sí me parece valioso es permitirnos discutir un futuro donde la comprensión humana siga disponible, pero ya no determine cada decisión de construcción.</p>
+      <p>Durante mucho tiempo hemos simplificado el trabajo para poder hacerlo nosotros. Ahora me pregunto qué podríamos construir si aceptamos que algunas partes ya no necesitan estar simplificadas para nosotros.</p>
+      <p>El próximo salto podría estar ahí: en dejar que los agentes encuentren sus propias abstracciones, mientras aprendemos a decidir qué queremos de ellas y cómo conservar la capacidad de cuestionarlas.</p>
+      <p>¿Y tú cómo visualizas la modernización de la tecnología en la era de la inteligencia artificial?</p>
+      <p>Solo sé dos cosas: que no sé nada y que necesito más RAM.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">Artículo que inició la conversación</h2>
+      <p>Nolan Lawson, “The AI cost of JavaScript frameworks”, 28 de octubre de 2026. <a href="https://nolanlawson.com/2026/10/28/the-ai-cost-of-javascript-frameworks/" class="text-[var(--color-primary)] underline underline-offset-4">Leer el artículo original</a>.</p>
+    </div>
+  </article>
+</BaseLayout>
