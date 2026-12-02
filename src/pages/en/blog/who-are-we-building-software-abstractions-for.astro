@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Who Are We Building Software Abstractions for Now? | Abraham Sanchez" description="A conversation with my agent about the abstractions to come" lang="en" alternateLanguageUrl="/es/blog/para-quien-hacemos-las-abstracciones/">
+  <article class="max-w-3xl mx-auto">
+    <a href="/en/blog/" class="text-sm font-medium text-[var(--color-primary)] hover:underline">&larr; Back to the blog</a>
+    <header class="mt-8 mb-10 space-y-4">
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">Who Are We Building Software Abstractions for Now?</h1>
+      <p class="text-xl text-[var(--muted-color)]">A conversation with my agent about the abstractions to come</p>
+      <p class="text-sm text-[var(--muted-color)]">Abraham Sánchez · <time datetime="2026-12-01">December 1, 2026</time></p>
+    </header>
+    <div class="space-y-5 text-base sm:text-lg leading-relaxed">
+      <p class="italic text-[var(--muted-color)]">Before we get started: this article is written primarily for a technical audience.</p>
+      <p>It started with an article by Nolan Lawson about the cost of using different JavaScript frameworks with an AI agent. I sent the link to my agent and asked for a summary. I wanted to understand the experiment. I ended up arguing about who we’ll build the software of the future for.</p>
+      <p>The first question seemed practical enough: if an agent now writes a good chunk of the code (if not all of it), which framework lets it do that with less effort? But something bothered me. A better result might also come down to how well the model knows the technology. How would it do building the same app in Meteor.js and Next.js? Would we be comparing the tools or the agent’s familiarity with them?</p>
+      <p>The article measures more than tokens and acknowledges the limits of the experiment. I don’t want to draw a conclusion the article itself doesn’t make. What interested me was the conversation it opened up. Every answer from the agent made me question the next layer down.</p>
+      <p>We started with frameworks. Then JavaScript. And we ended up asking whether software still has to be built in a way we humans can understand directly.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">Why we keep building on the same foundations</h2>
+      <p>My next question was what happens to innovation when we can ask an agent to build pretty much anything on top of the tools we already have.</p>
+      <p>In the past, running into the same problem repeatedly might have pushed us to create a library or a framework. Now it might be easier to ask for another implementation and move on. I worry that this convenience will get us used to producing more without rethinking what we’re building on.</p>
+      <p>Of course, agents could also help us improve that foundation. That’s where the conversation got interesting for me. If an agent can spot a pattern, solve the problem, and turn that solution into something reusable, the optimizations can build on each other. The next application no longer has to start from the same place.</p>
+      <p>But where should that capability live? In another framework? A library? The language itself? Or in some representation we don’t even use for application development today?</p>
+      <p>I have a hard time believing the answer always has to be another layer on top of JavaScript.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">The cost of the first build</h2>
+      <p>At one point my agent raised an objection: an app might cost three dollars to build in JavaScript and fifteen in a lower-level alternative. These were made-up numbers to illustrate the extra work of building, compiling, and fixing things.</p>
+      <p>My response was: hold on, what are we paying for with those fifteen dollars?</p>
+      <p>If that money goes toward building a missing abstraction, and that abstraction then becomes part of the language or a reusable tool, will the next app cost fifteen dollars again? Not necessarily. We’ve already solved part of the problem.</p>
+      <p>That distinction matters to me. The cost of discovering a solution is different from the cost of using it over and over. Of course, someone will still have to maintain it. But we might be ruling out a promising direction by judging it solely on the cost of taking the first step.</p>
+      <p>I can imagine agents building something, noticing a problem that keeps coming up, and improving the foundation they’ll build on next time. We’d get apps faster, and the infrastructure itself would learn to need less work.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">JavaScript as the next framework</h2>
+      <p>That’s when I started to think we might be looking too high up the stack.</p>
+      <p>When we want an agent to work better, we immediately think of instructions for React, better examples, or documentation that’s easier to look up. All of that can help. But it still assumes that the work has to happen in the tools we use today.</p>
+      <p>What if JavaScript itself were now the equivalent of the framework we need to improve? How much of what we build on top of it could be handled lower down? How much of the path from what we want to build to what a machine actually runs is still there because we needed to walk through it step by step?</p>
+      <p>I thought about WebAssembly, compilers, and the path to execution. I don’t have a winning alternative in mind. I’m interested in the possibility that improving or replacing some layers could be easier than we imagine today, especially if agents help build the tools they’ll later use.</p>
+      <p>The layers we designed to help us work made sense. The question is whether they all need to stay in the same place when someone else is doing that work.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">Agentic abstractions</h2>
+      <p>My agent kept coming back to a reasonable concern: we need to understand what gets built, verify it, and stay in control. I’d started there too. We still want to see the code, run benchmarks, and review decisions.</p>
+      <p>As we talked, I started separating two needs. Being able to inspect a system is one thing. Requiring that the way it gets built be designed around what we can understand is another.</p>
+      <p>That brought me to the main idea: new abstractions could exist solely to make agents’ work and machine execution more efficient. Making things simpler for humans would no longer be their main purpose. Human understanding would take a back seat during the build, but we’d still have a way to see what’s going on when we needed it, something like source maps in compilers.</p>
+      <p>I’m imagining a computer with abstractions built for someone else.</p>
+      <p>Maybe two agents don’t need to exchange instructions in a form I can read. Maybe a representation that’s hard to explain on a screen lets them reason about and transform a program with less work. In that future, what looks complicated to me might be the easiest way for them to work.</p>
+      <p>To me, that’s a much bigger change than learning to code with AI. We’re used to tools adapting to us. Now we have to consider that some might work better when we’re no longer their main users.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">A translator for when we need it</h2>
+      <p>In the conversation, I suggested having a way to translate what gets built into code humans can understand. Then I had to clarify what I meant: we’d use it to verify the result, not as the starting point for building it again.</p>
+      <p>If a decision is questioned or a behavior needs human review, we need to be able to get in and understand it. But that doesn’t have to dictate the form of every operation that came before.</p>
+      <p>I picture that kind of review as an exception in a process that normally runs between agents and tools. The translator would give us a way in. There’s no point in showing us a convincing story that has nothing to do with what the system actually runs. It has to let us examine the real thing.</p>
+      <p>I don’t know how much control we’ll be willing to hand over. That’s probably one of the hardest decisions. But I think there’s a difference between controlling what we want to happen and needing to recognize every piece that goes into making it happen.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">A less uniform future</h2>
+      <p>That led to another possibility: if building our own tools gets cheaper, maybe not every company has to work with the same abstractions.</p>
+      <p>We could have internal languages, compilers, or representations tailored to different problems. One organization could optimize for the way it operates without waiting for an entire community to need the same thing. Another could try something different. Agents could help us manage a level of diversity that would be hard for human teams to sustain today.</p>
+      <p>I like the idea that this diversity could give us more room to experiment, that we wouldn’t have to settle on a single way of building so early just because it’s the one we all know how to use.</p>
+      <p>I suspect there could be security benefits too. If implementations and their abstractions were genuinely different, the same attack technique might not carry over as easily from one organization to another. Understanding and exploiting a system might take more work specific to that system.</p>
+      <p>That’s a possibility, not a guarantee. Building your own technology can introduce bugs of its own, and being hard to understand doesn’t make a system secure. Still, I’m interested in a world where technological diversity might take away some of the advantage attackers get from finding the same patterns everywhere.</p>
+      <p>We wouldn’t have to give up on systems talking to each other. We could share interfaces and agreements without requiring everything behind them to work the same way.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">Where I want to look next</h2>
+      <p>I didn’t start this conversation trying to prove that JavaScript was finished or trying to design a new language. I asked about an experiment and ended up questioning something I normally take for granted: that software has to keep a structure designed around how we build it.</p>
+      <p>Maybe many of those structures will stick around because they’re still useful. Maybe others will turn out to be temporary. What seems worthwhile is talking about a future where humans can still understand what’s going on without that need shaping every decision about how we build.</p>
+      <p>For a long time, we’ve simplified the work so we could do it ourselves. Now I wonder what we could build if we accepted that some parts no longer need to be simplified for us.</p>
+      <p>That might be where the next leap happens: letting agents find their own abstractions while we learn to decide what we want from them and how to keep the ability to question them.</p>
+      <p>How do you see technology evolving in the AI era?</p>
+      <p>I only know two things: I know nothing, and I need more RAM.</p>
+      <h2 class="mt-10 text-2xl font-semibold tracking-tight">The article that started the conversation</h2>
+      <p>Nolan Lawson, “The AI cost of JavaScript frameworks,” October 28, 2026. <a href="https://nolanlawson.com/2026/10/28/the-ai-cost-of-javascript-frameworks/" class="text-[var(--color-primary)] underline underline-offset-4">Read the original article</a>.</p>
+    </div>
+  </article>
+</BaseLayout>
